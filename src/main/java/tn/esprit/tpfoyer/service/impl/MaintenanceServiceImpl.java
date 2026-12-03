@@ -84,6 +84,6 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
         if (!vehiculeRepository.existsById(idVehicule)) {
             throw new ResourceNotFoundException("Vehicule", idVehicule);
         }
-        return maintenanceRepository.findByVehicule_IdVehiculeOrderByIdMaintenanceAsc(idVehicule);
+        return maintenanceRepository.findByVehiculeIdJpql(idVehicule);
     }
 }

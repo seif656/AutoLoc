@@ -89,7 +89,7 @@ public class MaintenanceController {
         return maintenanceService.affecterMaintenanceAVehicule(request.idMaintenance(), request.idVehicule());
     }
 
-    @Operation(summary = "Lister les maintenances par identifiant de véhicule", description = "Retourne une liste vide si aucune association n'existe.")
+    @Operation(summary = "Lister les maintenances par identifiant de véhicule (JPQL)", description = "Retourne une liste vide si aucune association n'existe.")
     @ApiResponse(responseCode = "200", description = "Liste retournée")
     @ApiResponse(responseCode = "404", description = "Ressource recherchée introuvable",
             content = @Content(schema = @Schema(implementation = GlobalExceptionHandler.ApiError.class)))
