@@ -99,7 +99,7 @@ public class VehiculeController {
         return vehiculeService.findByContratId(idContrat);
     }
 
-    @Operation(summary = "Lister les véhicules par identifiant de maintenance", description = "Retourne une liste vide si aucune association n'existe.")
+    @Operation(summary = "Lister les véhicules par identifiant de maintenance (JPQL)", description = "Retourne une liste vide si aucune association n'existe.")
     @ApiResponse(responseCode = "200", description = "Liste retournée")
     @ApiResponse(responseCode = "404", description = "Ressource recherchée introuvable",
             content = @Content(schema = @Schema(implementation = GlobalExceptionHandler.ApiError.class)))
@@ -107,5 +107,15 @@ public class VehiculeController {
     public List<Vehicule> findByMaintenanceId(
             @Parameter(description = "Identifiant recherché") @PathVariable("idMaintenance") Long idMaintenance) {
         return vehiculeService.findByMaintenanceId(idMaintenance);
+    }
+
+    @Operation(summary = "Lister les véhicules par identifiant de maintenance (SQL)", description = "Requête SQL native. Retourne une liste vide si aucune association n'existe.")
+    @ApiResponse(responseCode = "200", description = "Liste retournée")
+    @ApiResponse(responseCode = "404", description = "Maintenance introuvable",
+            content = @Content(schema = @Schema(implementation = GlobalExceptionHandler.ApiError.class)))
+    @GetMapping("/maintenance/{idMaintenance}/sql")
+    public List<Vehicule> findByMaintenanceIdSql(
+            @Parameter(description = "Identifiant de maintenance") @PathVariable("idMaintenance") Long idMaintenance) {
+        return vehiculeService.findByMaintenanceIdSql(idMaintenance);
     }
 }

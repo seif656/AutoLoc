@@ -1,6 +1,5 @@
 package tn.esprit.tpfoyer.service.impl;
 
-import tn.esprit.tpfoyer.domain.Maintenance;
 import tn.esprit.tpfoyer.repository.IMaintenanceRepository;
 
 import tn.esprit.tpfoyer.domain.Contrat;
@@ -125,8 +124,18 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     @Transactional(readOnly = true)
     public List<Vehicule> findByMaintenanceId(Long idMaintenance) {
-        Maintenance maintenance = maintenanceRepository.findById(idMaintenance)
-                .orElseThrow(() -> new ResourceNotFoundException("Maintenance", idMaintenance));
-        return maintenance.getVehicule() == null ? List.of() : List.of(maintenance.getVehicule());
+        if (!maintenanceRepository.existsById(idMaintenance)) {
+            throw new ResourceNotFoundException("Maintenance", idMaintenance);
+        }
+        return vehiculeRepository.findByMaintenanceIdJpql(idMaintenance);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findByMaintenanceIdSql(Long idMaintenance) {
+        if (!maintenanceRepository.existsById(idMaintenance)) {
+            throw new ResourceNotFoundException("Maintenance", idMaintenance);
+        }
+        return vehiculeRepository.findByMaintenanceIdSql(idMaintenance);
     }
 }

@@ -14,4 +14,5 @@ public interface IVehiculeService {
     AffectationEquipementResponse affecterVehiculeAEquipement(Long idVehicule, Long idEquipement);
     List<Vehicule> findByContratId(Long idContrat);
     List<Vehicule> findByMaintenanceId(Long idMaintenance);
+    List<Vehicule> findByMaintenanceIdSql(Long idMaintenance);
 }
